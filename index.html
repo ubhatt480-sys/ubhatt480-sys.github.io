@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!--
+    ============================================================
+    FILE: index.html
+    PURPOSE: This is the "skeleton" of your website.
+             It holds ALL the text and content you see on the page.
+             Think of it as the bones of a body - it gives shape.
+
+    WHAT'S INSIDE:
+    - Head  : settings the browser needs (font, title, screen size)
+    - Nav   : the top menu
+    - 8 Sections : Home, About, Education, Skills,
+                   Projects, Chess, Content, Contact
+    - Footer: the bottom bar
+    ============================================================
+  -->
+
+  <!-- Sets the character encoding so text displays correctly -->
+  <meta charset="UTF-8">
+
+  <!-- Makes the site look good on mobile phones (responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Text shown on the browser tab -->
+  <title>Umesh Bhatt | Developer, Student &amp; Chess Content Creator</title>
+
+  <!--
+    GOOGLE FONTS
+    These are downloaded from Google. If offline, the CSS
+    falls back to the system fonts we set in style.css.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Links to your CSS file (the styling) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==========================================================
+       SCROLL PROGRESS BAR
+       A thin line at the very top that fills up as you scroll.
+       JS changes its width.
+       ========================================================== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+
+  <!-- ==========================================================
+       NAVIGATION BAR
+       The menu at the top that lets visitors jump to each section
+       ========================================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+
+      <!-- Your name / logo on the left -->
+      <a href="#home" class="nav-logo">Umesh<span>Bhatt</span></a>
+
+      <!-- Hamburger button: only shows on small screens -->
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <!--
+        The list of links.
+        The small number (01, 02...) is decorative and hidden
+        on smaller screens so the menu never gets crowded.
+      -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active"><span class="nav-num">01</span>Home</a></li>
+        <li><a href="#about" class="nav-link"><span class="nav-num">02</span>About</a></li>
+        <li><a href="#education" class="nav-link"><span class="nav-num">03</span>Education</a></li>
+        <li><a href="#skills" class="nav-link"><span class="nav-num">04</span>Skills</a></li>
+        <li><a href="#projects" class="nav-link"><span class="nav-num">05</span>Projects</a></li>
+        <li><a href="#chess" class="nav-link"><span class="nav-num">06</span>Chess</a></li>
+        <li><a href="#content" class="nav-link"><span class="nav-num">07</span>Content</a></li>
+        <li><a href="#contact" class="nav-link"><span class="nav-num">08</span>Contact</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+
+  <!-- ==========================================================
+       1. HOME SECTION (Hero)
+       The first thing visitors see.
+       ========================================================== -->
+  <section class="section home" id="home">
+    <div class="container">
+
+      <!--
+        ANIMATED BACKGROUND
+        Two soft glowing circles that float around slowly.
+        Pure CSS - no images needed.
+      -->
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+
+      <div class="home-content">
+
+        <!-- Left side: text -->
+        <div class="home-text">
+
+          <!-- Small greeting text -->
+          <p class="home-greeting">Hello, my name is</p>
+
+          <!-- Big name heading -->
+          <h1 class="home-name">Umesh Bhatt</h1>
+
+          <!--
+            ROTATING TEXT
+            The words change one after another.
+            JS writes the text into the #typewriter span AND fixes the
+            article ("a" / "an") in the #article span, so the sentence
+            stays grammatically correct for every phrase.
+          -->
+          <h2 class="home-title">
+            I am <span id="article">a</span>
+            <span class="typewriter" id="typewriter">BSc.CSIT Student</span><span class="cursor">|</span>
+          </h2>
+
+          <!-- Short introduction -->
+          <p class="home-intro">
+            I am a first-semester <strong>BSc.CSIT</strong> student at
+            <strong>Far Western University, Nepal</strong>, where I am
+            learning programming and web development. I also play chess
+            and create chess content. My goal is to become a skilled
+            software developer.
+          </p>
+
+          <!-- Two buttons -->
+          <div class="home-buttons">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+          </div>
+
+          <!-- Identity chips: your four roles -->
+          <ul class="identity-chips">
+            <li>Software Developer</li>
+            <li>BSc.CSIT Student</li>
+            <li>Chess Player</li>
+            <li>Content Creator</li>
+          </ul>
+
+        </div>
+
+        <!-- Right side: profile photo -->
+        <!--
+          ============================================================
+          YOUR PHOTOGRAPH
+          - Source: umesh.png (must sit in the SAME folder as index.html)
+          - alt text describes the image for screen readers and
+            appears if the file cannot be loaded
+          - class="home-avatar" keeps the exact same circular design,
+            border ring, shadow and glow as the old placeholder
+          ============================================================
+        -->
+        <div class="home-avatar-wrap">
+          <img
+            src="umesh.png"
+            alt="Umesh Bhatt"
+            class="home-avatar"
+            width="220"
+            height="220"
+          >
+
+          <div class="avatar-badge">
+            <span class="status-dot"></span>
+            Open to learning
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       2. ABOUT ME SECTION
+       ========================================================== -->
+  <section class="section" id="about">
+    <div class="container">
+
+      <h2 class="section-title">About Me</h2>
+      <div class="section-underline"></div>
+
+      <div class="about-content">
+        <div class="about-text">
+          <p class="about-lead">
+            Hi! I'm <strong>Umesh Bhatt</strong> — a student, a coder,
+            and a chess enthusiast.
+          </p>
+          <p>
+            I am a first-semester <strong>BSc.CSIT</strong> student at
+            <strong>Far Western University, Nepal</strong>. I am at the
+            beginning of my journey in programming and web development,
+            and every day I learn something new about how websites are built.
+          </p>
+          <p>
+            Away from the keyboard, I enjoy playing chess. Chess taught me
+            patience, planning and thinking several steps ahead — skills that
+            also help me when I write code and solve problems.
+          </p>
+          <p>
+            My current goal is to build a strong foundation in programming
+            and grow into a skilled software developer.
+          </p>
+        </div>
+
+        <!-- Quick info cards -->
+        <div class="about-cards">
+          <div class="about-card">
+            <span class="about-card-label">Name</span>
+            <span class="about-card-value">Umesh Bhatt</span>
+          </div>
+          <div class="about-card">
+            <span class="about-card-label">University</span>
+            <span class="about-card-value">Far Western University</span>
+          </div>
+          <div class="about-card">
+            <span class="about-card-label">Location</span>
+            <span class="about-card-value">Nepal</span>
+          </div>
+          <div class="about-card">
+            <span class="about-card-label">Interests</span>
+            <span class="about-card-value">Chess, Technology, Programming</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       3. EDUCATION SECTION
+       A timeline that alternates left and right on desktop.
+       ========================================================== -->
+  <section class="section alt" id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="section-underline"></div>
+
+      <div class="timeline">
+
+        <!-- First item sits on the LEFT (CSS: nth-child(odd) = left) -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-badge">Present</span>
+            <h3>BSc.CSIT — First Semester</h3>
+            <p class="timeline-place">Far Western University, Nepal</p>
+            <p>
+              Currently pursuing my Bachelor's degree in Computer Science
+              and Information Technology. Building my foundation in
+              programming fundamentals.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-badge">Ongoing</span>
+            <h3>Self-Learning Web Development</h3>
+            <p class="timeline-place">HTML, CSS &amp; JavaScript</p>
+            <p>
+              Learning to build websites by practising on my own and
+              creating projects like this portfolio.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-badge">Goal</span>
+            <h3>Become a Skilled Software Developer</h3>
+            <p class="timeline-place">Continuous Learning</p>
+            <p>
+              Planning to keep learning programming, practising regularly,
+              and working on real projects throughout my studies.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       4. SKILLS SECTION
+       Skills are grouped by category.
+       NOTE: Written as "learning" - not as expert skills.
+             This keeps the portfolio honest and truthful.
+       ========================================================== -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="section-underline"></div>
+
+      <p class="section-note">
+        I am currently <strong>learning</strong> the following:
+      </p>
+
+      <!-- Group 1 -->
+      <div class="skill-group">
+        <h3 class="skill-group-title"><span class="group-icon">🌐</span> Frontend Web Development</h3>
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <div class="skill-badge">HTML</div>
+            <h4>HTML</h4>
+            <p>Structuring web pages</p>
+            <div class="skill-level">
+              <div class="skill-bar"><span style="width: 45%"></span></div>
+              <small>Learning</small>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-badge">CSS</div>
+            <h4>CSS</h4>
+            <p>Styling and layout</p>
+            <div class="skill-level">
+              <div class="skill-bar"><span style="width: 40%"></span></div>
+              <small>Learning</small>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-badge">JS</div>
+            <h4>JavaScript</h4>
+            <p>Making pages interactive</p>
+            <div class="skill-level">
+              <div class="skill-bar"><span style="width: 30%"></span></div>
+              <small>Learning</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Group 2 -->
+      <div class="skill-group">
+        <h3 class="skill-group-title"><span class="group-icon">💻</span> Programming &amp; Problem Solving</h3>
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <div class="skill-badge">C</div>
+            <h4>Programming Basics</h4>
+            <p>Learning logic with code</p>
+            <div class="skill-level">
+              <div class="skill-bar"><span style="width: 35%"></span></div>
+              <small>Learning</small>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-badge">🔧</div>
+            <h4>Problem Solving</h4>
+            <p>Breaking problems into steps</p>
+            <div class="skill-level">
+              <div class="skill-bar"><span style="width: 40%"></span></div>
+              <small>Learning</small>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-badge">📁</div>
+            <h4>Git &amp; GitHub</h4>
+            <p>Saving and sharing my code</p>
+            <div class="skill-level">
+              <div class="skill-bar"><span style="width: 25%"></span></div>
+              <small>Beginning</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Group 3 -->
+      <div class="skill-group">
+        <h3 class="skill-group-title"><span class="group-icon">🧩</span> Interests &amp; Thinking Skills</h3>
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <div class="skill-badge">♟</div>
+            <h4>Chess</h4>
+            <p>Strategy, focus and patience</p>
+            <div class="skill-level">
+              <div class="skill-bar"><span style="width: 65%"></span></div>
+              <small>Hobby</small>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-badge">🎯</div>
+            <h4>Strategic Thinking</h4>
+            <p>Planning ahead before acting</p>
+            <div class="skill-level">
+              <div class="skill-bar"><span style="width: 55%"></span></div>
+              <small>Developing</small>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-badge">📚</div>
+            <h4>Self-Learning</h4>
+            <p>Finding resources and practising</p>
+            <div class="skill-level">
+              <div class="skill-bar"><span style="width: 60%"></span></div>
+              <small>Strength</small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       5. PROJECTS SECTION
+       NOTE: Honest statuses only - no fake completed projects.
+       ========================================================== -->
+  <section class="section alt" id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="section-underline"></div>
+
+      <p class="section-note">
+        I am just getting started. Here is what I have built and what
+        I plan to build next.
+      </p>
+
+      <div class="projects-grid">
+
+        <!-- Project 1: this website (it really exists!) -->
+        <article class="project-card">
+          <div class="project-cover">
+            <span class="project-emoji">🌐</span>
+            <div class="project-overlay">
+              <span>This very website</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="status status-live">Built</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>Personal Portfolio Website</h3>
+            <p>
+              This very website — designed and coded by me while learning
+              the basics of web development.
+            </p>
+            <div class="project-tech">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: planned -->
+        <article class="project-card">
+          <div class="project-cover">
+            <span class="project-emoji">⏳</span>
+            <div class="project-overlay">
+              <span>In progress</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="status status-progress">In Progress</span>
+              <span class="project-year">Upcoming</span>
+            </div>
+            <h3>My Next Project</h3>
+            <p>
+              I will add my next project here once I complete it.
+              Stay tuned!
+            </p>
+            <div class="project-tech">
+              <span class="chip">To be decided</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: idea -->
+        <article class="project-card">
+          <div class="project-cover">
+            <span class="project-emoji">✨</span>
+            <div class="project-overlay">
+              <span>Idea stage</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="status status-planned">Planned</span>
+              <span class="project-year">Future</span>
+            </div>
+            <h3>Idea Placeholder</h3>
+            <p>
+              A space reserved for a future project. Come back later
+              to see what I build.
+            </p>
+            <div class="project-tech">
+              <span class="chip">Idea</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!--
+        FUTURE PROJECTS ROADMAP
+        Ideas I want to build as I learn.
+        These are plans, not completed work.
+      -->
+      <div class="roadmap">
+        <h3 class="roadmap-title">Future Projects Roadmap</h3>
+        <div class="roadmap-grid">
+          <div class="roadmap-item">
+            <span class="roadmap-num">01</span>
+            <h4>Simple To-Do App</h4>
+            <p>Practising JavaScript and user interaction.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-num">02</span>
+            <h4>Chess Companion Site</h4>
+            <p>Combining my chess interest with web development.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-num">03</span>
+            <h4>My Own Blog</h4>
+            <p>Sharing what I learn as I study.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-num">04</span>
+            <h4>Idea Placeholder</h4>
+            <p>A space for my next idea.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       6. CHESS JOURNEY SECTION
+       NOTE: No invented achievements.
+             The achievement boxes are EMPTY on purpose so
+             Umesh can fill them in himself.
+       ========================================================== -->
+  <section class="section" id="chess">
+    <div class="container">
+      <h2 class="section-title">Chess Journey</h2>
+      <div class="section-underline"></div>
+
+      <p class="section-note">
+        Chess is more than a game for me — it is how I train my mind.
+      </p>
+
+      <div class="chess-layout">
+
+        <!-- Decorative chessboard -->
+        <div class="chess-board" aria-hidden="true">
+          <div class="board-grid">
+            <!-- 64 small squares generated to look like a chessboard -->
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="board-caption">Strategy · Patience · Focus</p>
+        </div>
+
+        <!-- Text and cards -->
+        <div class="chess-content">
+
+          <p class="chess-intro">
+            I enjoy playing chess because every game is a new problem to
+            solve. It teaches me to plan ahead, stay calm under pressure,
+            and learn from my mistakes — habits that make me a better
+            programmer too.
+          </p>
+
+          <div class="chess-cards">
+            <div class="chess-card">
+              <span class="chess-card-icon">🧠</span>
+              <h4>How Chess Helps My Code</h4>
+              <p>Both require breaking a big problem into small, careful steps.</p>
+            </div>
+            <div class="chess-card">
+              <span class="chess-card-icon">🎯</span>
+              <h4>Focus &amp; Patience</h4>
+              <p>One wrong move can cost a game — so I learned to think before acting.</p>
+            </div>
+          </div>
+
+          <!--
+            =====================================================
+            ACHIEVEMENTS - PLACEHOLDER
+            These boxes are intentionally EMPTY.
+            Replace the text below with your real achievements.
+            Do NOT copy achievements from other players.
+            =====================================================
+          -->
+          <div class="achievement-box">
+            <h4 class="achievement-title">Chess Achievements</h4>
+            <div class="achievement-grid">
+              <div class="achievement-slot">
+                <span class="slot-label">Achievement 01</span>
+                <span class="slot-value">— Add your achievement here —</span>
+              </div>
+              <div class="achievement-slot">
+                <span class="slot-label">Achievement 02</span>
+                <span class="slot-value">— Add your achievement here —</span>
+              </div>
+              <div class="achievement-slot">
+                <span class="slot-label">Achievement 03</span>
+                <span class="slot-value">— Add your achievement here —</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       7. CONTENT CREATION SECTION
+       NOTE: Every detail here is a PLACEHOLDER.
+             Umesh must replace it with his real information.
+       ========================================================== -->
+  <section class="section alt" id="content">
+    <div class="container">
+      <h2 class="section-title">Content Creation</h2>
+      <div class="section-underline"></div>
+
+      <p class="section-note">
+        I create chess-related content and share what I learn.
+      </p>
+
+      <div class="content-grid">
+
+        <!-- Channel card 1 -->
+        <article class="content-card">
+          <div class="content-card-head">
+            <span class="content-icon">▶</span>
+            <span class="status status-planned">Add your platform</span>
+          </div>
+          <h3>Your Channel Name</h3>
+          <p class="content-platform">Platform: — Add platform here —</p>
+          <p>
+            Describe the kind of content you create. For example:
+            chess games, tips, puzzles or learning updates.
+          </p>
+          <ul class="content-stats">
+            <li><span>Followers</span><strong>— add —</strong></li>
+            <li><span>Content type</span><strong>— add —</strong></li>
+          </ul>
+          <!-- Link URL is set in script.js → SOCIAL_LINKS → channel1 -->
+          <a href="#" class="btn btn-outline btn-small" data-social="channel1">Visit channel</a>
+        </article>
+
+        <!-- Channel card 2 -->
+        <article class="content-card">
+          <div class="content-card-head">
+            <span class="content-icon">✎</span>
+            <span class="status status-planned">Add your platform</span>
+          </div>
+          <h3>Your Second Channel</h3>
+          <p class="content-platform">Platform: — Add platform here —</p>
+          <p>
+            Optional second channel (blog, Instagram, TikTok...).
+            Delete this card if you only have one.
+          </p>
+          <ul class="content-stats">
+            <li><span>Followers</span><strong>— add —</strong></li>
+            <li><span>Content type</span><strong>— add —</strong></li>
+          </ul>
+          <!-- Link URL is set in script.js → SOCIAL_LINKS → channel2 -->
+          <a href="#" class="btn btn-outline btn-small" data-social="channel2">Visit channel</a>
+        </article>
+
+        <!-- Ideas card -->
+        <article class="content-card content-card-ideas">
+          <div class="content-card-head">
+            <span class="content-icon">💡</span>
+            <span class="status status-progress">Growing</span>
+          </div>
+          <h3>Content Ideas</h3>
+          <p>Topics I plan to cover:</p>
+          <ul class="idea-list">
+            <li>Chess games and analysis</li>
+            <li>Chess tips for beginners</li>
+            <li>My programming learning journey</li>
+            <li>— Add your own idea —</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       8. CONTACT SECTION
+       ========================================================== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="section-underline"></div>
+
+      <div class="contact-content">
+
+        <!-- Left side: text -->
+        <div class="contact-info">
+          <h3>Let's connect!</h3>
+          <p>
+            I am always happy to learn from others and meet new people.
+            Feel free to reach out to me.
+          </p>
+
+          <!--
+            IMPORTANT: These are PLACEHOLDERS.
+            Replace them with your real email and social links.
+          -->
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Email</span>
+              <span class="contact-value">your-email@example.com</span>
+            </li>
+            <li>
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Nepal</span>
+            </li>
+            <li>
+              <span class="contact-label">University</span>
+              <span class="contact-value">Far Western University</span>
+            </li>
+          </ul>
+
+          <!--
+            ============================================================
+            SOCIAL LINKS
+            You do NOT need to edit these lines.
+            To add your real URLs, open script.js and edit the
+            SOCIAL_LINKS block at the very top of that file.
+            ============================================================
+          -->
+          <div class="social-links">
+            <a href="#" class="social-link" data-social="github" aria-label="GitHub profile">GitHub</a>
+            <a href="#" class="social-link" data-social="linkedin" aria-label="LinkedIn profile">LinkedIn</a>
+            <a href="#" class="social-link" data-social="youtube" aria-label="YouTube channel">YouTube</a>
+          </div>
+        </div>
+
+        <!-- Right side: contact form -->
+        <!--
+          NOTE: This form does NOT send emails by itself.
+          It only shows a thank-you message. To actually send
+          email, you would need a backend service later.
+        -->
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+
+          <!-- This message appears after submitting -->
+          <p class="form-feedback" id="formFeedback"></p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       PROFESSIONAL FOOTER
+       Three columns: brand, quick links, contact
+       ========================================================== -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <!-- Column 1: brand -->
+        <div class="footer-col">
+          <a href="#home" class="footer-logo">Umesh<span>Bhatt</span></a>
+          <p>
+            BSc.CSIT student, aspiring software developer,
+            chess player and content creator.
+          </p>
+        </div>
+
+        <!-- Column 2: quick links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: more links -->
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#chess">Chess Journey</a></li>
+            <li><a href="#content">Content Creation</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: contact placeholder -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li>your-email@example.com</li>
+            <li>Nepal</li>
+            <li>Far Western University</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> Umesh Bhatt. Built with HTML, CSS &amp; JavaScript.</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ==========================================================
+       BACK TO TOP BUTTON
+       Appears after you scroll down. JS controls it.
+       ========================================================== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+
+  <!--
+    ============================================================
+    This loads your JavaScript file.
+    The "defer" keyword means: load this AFTER the HTML above
+    is ready, so the script can find the elements it needs.
+    ============================================================
+  -->
+  <script src="script.js" defer></script>
+
+</body>
+</html>
