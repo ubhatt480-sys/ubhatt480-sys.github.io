@@ -22,41 +22,78 @@
 /* ==========================================================================
    0. ✏️ EDIT YOUR LINKS HERE
    This is the ONLY place you need to change to add your real links.
-   Replace each "#" with your full web address, for example:
+   Paste your full web address between the quotes, for example:
 
-      github: "https://github.com/yourname"
+      youtube: "https://www.youtube.com/@YourName"
 
-   Leave it as "#" and the button stays an unlinked placeholder
-   (it will NOT jump to the top of the page - see the guard below).
+   Rules:
+   - Links starting with https:// open in a NEW tab automatically.
+   - The email link uses "mailto:" so it opens the visitor's mail app.
+   - Leave a value as "#" and the button becomes an unlinked
+     placeholder (it will NOT jump to the top - see the guard below).
    ========================================================================== */
 const SOCIAL_LINKS = {
-  github:   "#",              // e.g. "https://github.com/yourname"
-  linkedin: "#",              // e.g. "https://linkedin.com/in/yourname"
-  youtube:  "#",              // e.g. "https://youtube.com/@yourname"
-  channel1: "#",              // Your main chess channel
-  channel2: "#",              // Your second channel / blog
+  /* --- Social media --- */
+  youtube:   "https://www.youtube.com/@MrSpeedmate_Umesh",
+  tiktok:    "https://www.tiktok.com/@speedmate_umesh",
+  instagram: "https://www.instagram.com/ubhatt301/",
+  facebook:  "https://www.facebook.com/",   // ⚠️ Facebook homepage - replace with YOUR personal profile URL when available
+  x:         "https://x.com/UmeshBhatt44399",
+  github:    "https://github.com/ubhatt480-sys",
+
+  /* --- Chess profiles --- */
+  fide:      "https://ratings.fide.com/profile/12353590",
+  chesscom:  "https://www.chess.com/member/speedmate_umesh",
+
+  /* --- Your own channels (add when ready) --- */
+  channel1:  "https://www.youtube.com/@MrSpeedmate_Umesh",
+  channel2:  "https://www.tiktok.com/@speedmate_umesh",
+
+  /* --- Email --- */
+  email:     "mailto:ubhatt301@gmail.com",
 };
 
-/* Apply those addresses to the matching links in index.html.
-   Links are matched using their data-social attribute. */
-document.querySelectorAll("[data-social]").forEach(function (link) {
-  const key = link.getAttribute("data-social");
-  const url = SOCIAL_LINKS[key];
+/* ---------------------------------------------------------------------------
+   APPLY THE LINKS ABOVE
+   Every element in index.html that carries data-social="key" gets its href
+   written from the table above, so there is ONE place to edit your links.
 
-  if (url && url !== "#") {
-    link.setAttribute("href", url);
-    link.setAttribute("target", "_blank");              // Open in a new tab
-    link.setAttribute("rel", "noopener noreferrer");    // Safer for external sites
+   Rules:
+     - https:// links open in a new tab (with rel="noopener noreferrer").
+     - mailto: links keep the visitor on the page (opens their mail app).
+     - A value of "#" becomes an unlinked placeholder that does NOT jump
+       to the top of the page (that is the "guard" mentioned above).
+   --------------------------------------------------------------------------- */
+(function applySocialLinks() {
+  var nodes = document.querySelectorAll("[data-social]");
+
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i];
+    var url = SOCIAL_LINKS[el.getAttribute("data-social")];
+
+    /* Key not configured here: leave the href written directly in
+       index.html alone rather than overwriting it with a placeholder. */
+    if (url === undefined) continue;
+
+    if (!url || url === "#") {
+      /* Placeholder: block the click so the page does not jump to #top */
+      el.setAttribute("href", "#");
+      (function (node) {
+        node.addEventListener("click", function (e) {
+          e.preventDefault();
+        });
+      })(el);
+      continue;
+    }
+
+    el.setAttribute("href", url);
+
+    if (url.indexOf("https://") === 0) {
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+    }
   }
-});
-
-/* GUARD: any remaining placeholder link (href="#") would normally
-   jump to the top of the page. This stops that from happening. */
-document.querySelectorAll('a[href="#"]').forEach(function (link) {
-  link.addEventListener("click", function (event) {
-    event.preventDefault();
-  });
-});
+})();
 
 /* Respect visitors who asked their device to reduce motion */
 const prefersReducedMotion = window.matchMedia(
@@ -78,8 +115,12 @@ const navMenu   = document.getElementById("navMenu");     // The menu list
 
 // Listen for a click on the hamburger button
 navToggle.addEventListener("click", function () {
-  navMenu.classList.toggle("open");    // Open or close the menu
-  navToggle.classList.toggle("active"); // Also turn the icon into an X
+  const isOpen = navMenu.classList.toggle("open");     // Open or close the menu
+  navToggle.classList.toggle("active");                // Also turn the icon into an X
+
+  // Tell screen readers whether the menu is open or closed
+  navToggle.setAttribute("aria-expanded", String(isOpen));
+  navToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 });
 
 
@@ -93,6 +134,8 @@ navLinks.forEach(function (link) {
   link.addEventListener("click", function () {
     navMenu.classList.remove("open");     // Collapse the mobile menu
     navToggle.classList.remove("active"); // Reset the icon back to bars
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "Open menu");
   });
 });
 
@@ -374,4 +417,178 @@ const currentYearEl = document.getElementById("currentYear");
 
 if (currentYearEl) {
   currentYearEl.textContent = new Date().getFullYear();
+}
+
+
+/* ==========================================================================
+   11. DARK / LIGHT THEME SWITCH
+   The button in the navbar flips between dark and light.
+
+   HOW IT WORKS:
+   - A tiny script in index.html <head> sets data-theme="dark" or
+     "light" on <html> BEFORE the page paints (so there is no flash).
+   - Here we only handle the button click.
+   - The choice is saved in localStorage so it remembers next visit.
+   ========================================================================== */
+const themeToggle = document.getElementById("themeToggle");
+
+function getCurrentTheme() {
+  return document.documentElement.getAttribute("data-theme") === "light"
+    ? "light"
+    : "dark";
+}
+
+/* Keep the button's accessibility state in sync with the theme */
+function syncThemeButton() {
+  if (!themeToggle) return;
+  const isLight = getCurrentTheme() === "light";
+  themeToggle.setAttribute("aria-pressed", String(isLight));
+  themeToggle.setAttribute(
+    "aria-label",
+    isLight ? "Switch to dark theme" : "Switch to light theme"
+  );
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", function () {
+    const next = getCurrentTheme() === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+
+    // Remember the choice (wrapped in try/case in case storage is blocked)
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {
+      /* storage unavailable - theme still changes for this visit */
+    }
+
+    syncThemeButton();
+  });
+
+  // Set the correct label/pressed state on first load
+  syncThemeButton();
+}
+
+/* ==========================================================================
+   12. OCEAN CURSOR RIPPLE
+   --------------------------------------------------------------------------
+   Two thin rings fade outward from the real pointer. The system cursor
+   itself is never hidden or replaced — this is only an accompaniment.
+
+   Guard rails:
+     - only runs with a fine pointer (mouse / trackpad), never on touch
+     - never runs when prefers-reduced-motion is set
+     - the element is centred by negative margins in the CSS, so here we
+       only ever write a plain translate3d() to `transform`
+     - the transform is not rewritten while the pointer is idle, so an
+       untouched cursor costs nothing
+     - the loop pauses when the tab is hidden
+   ========================================================================== */
+
+const hasFinePointer = window.matchMedia(
+  "(hover: hover) and (pointer: fine)"
+).matches;
+const isTouchDevice =
+  "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
+if (!prefersReducedMotion && !isTouchDevice && hasFinePointer) {
+  const cursor = document.createElement("div");
+  cursor.className = "cursor-container";
+  cursor.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cursor);
+
+  // Start off-screen so nothing pops in before the first mouse move
+  let targetX = -100;
+  let targetY = -100;
+  let currentX = -100;
+  let currentY = -100;
+  let hovering = false;
+  let started = false;
+  let running = true;
+  let rafId = 0;
+
+  document.addEventListener(
+    "mousemove",
+    function (e) {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!started) {
+        currentX = targetX;
+        currentY = targetY;
+        started = true;
+        cursor.style.transform =
+          "translate3d(" + currentX + "px, " + currentY + "px, 0) scale(1)";
+      }
+    },
+    { passive: true }
+  );
+
+  function writeTransform() {
+    // Small enough to feel attached to the pointer, not trailing it.
+    cursor.style.transform =
+      "translate3d(" +
+      currentX.toFixed(2) +
+      "px, " +
+      currentY.toFixed(2) +
+      "px, 0) scale(" +
+      (hovering ? 1.12 : 1) +
+      ")";
+  }
+
+  function animateCursor() {
+    if (!running) return;
+
+    const dx = targetX - currentX;
+    const dy = targetY - currentY;
+
+    // Only touch the DOM when the ripple is actually still moving
+    if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) {
+      currentX += dx * 0.28;
+      currentY += dy * 0.28;
+      writeTransform();
+    }
+
+    rafId = requestAnimationFrame(animateCursor);
+  }
+  rafId = requestAnimationFrame(animateCursor);
+
+  // Stop burning frames while the tab is in the background
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      running = false;
+      cancelAnimationFrame(rafId);
+    } else {
+      running = true;
+      rafId = requestAnimationFrame(animateCursor);
+    }
+  });
+
+  // A subtle lift over anything clickable - feedback without a glow
+  const interactiveSelector = [
+    "a[href]",
+    "button",
+    ".social-icon",
+    ".nav-link",
+    ".btn",
+    ".back-to-top",
+    ".theme-toggle",
+    ".project-card",
+    ".chess-profile-card"
+  ].join(",");
+
+  document.addEventListener(
+    "mouseover",
+    function (e) {
+      const hit = e.target.closest && e.target.closest(interactiveSelector);
+      if (hit && !hovering) {
+        hovering = true;
+        cursor.classList.add("is-hovering");
+        writeTransform();
+      } else if (!hit && hovering) {
+        hovering = false;
+        cursor.classList.remove("is-hovering");
+        writeTransform();
+      }
+    },
+    { passive: true }
+  );
 }
